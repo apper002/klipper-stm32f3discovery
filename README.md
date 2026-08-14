@@ -18,6 +18,12 @@ the [documentation](https://www.klipper3d.org/Overview.html). We
 depend on the generous support from our
 [sponsors](https://www.klipper3d.org/Sponsors.html).
 
+> ⚠️ **!! BE AWARE !!**
+>
+> **Connecting any stuff (whatever you have, yes, also you...) directly without any protection will KILL your board!**
+>
+> **You have been warned. Use at your own risk!!**
+
 !!BE AWARE: connecting any stuff (whatever you have, yes also you...) directly 
 without any protection will KILL your board, You have been warned, use at your own risk!!
 
