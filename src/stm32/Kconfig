@@ -1,0 +1,182 @@
+# Kconfig settings for the STM32F303 port.
+#
+# This is the F303-specific replacement for src/stm32/Kconfig.
+# Target: STM32F303VC (STM32F303xC), 256 KiB Flash, 40 KiB main SRAM + 8 KiB CCM.
+
+if MACH_STM32
+
+config STM32_SELECT
+    bool
+    default y
+    select HAVE_GPIO
+    select HAVE_GPIO_ADC
+    select HAVE_GPIO_I2C if !MACH_STM32F031 && !MACH_STM32F3
+    select HAVE_GPIO_SPI if !MACH_STM32F031 && !MACH_STM32F3
+    select HAVE_GPIO_HARD_PWM
+    select HAVE_STRICT_TIMING
+    select HAVE_CHIPID
+    select HAVE_STEPPER_OPTIMIZED_BOTH_EDGE
+    select HAVE_BOOTLOADER_REQUEST
+
+config BOARD_DIRECTORY
+    string
+    default "stm32"
+
+choice
+    prompt "Processor model"
+    config MACH_STM32F303
+        bool "STM32F303"
+        select MACH_STM32F3
+endchoice
+
+config MACH_STM32F3
+    bool
+
+config HAVE_STM32_USBFS
+    bool
+    default y if MACH_STM32F3 && !STM32_CLOCK_REF_INTERNAL
+
+config HAVE_STM32_CANBUS
+    bool
+    default y if MACH_STM32F3
+
+config HAVE_STM32_USBCANBUS
+    bool
+    depends on HAVE_STM32_USBFS
+    depends on HAVE_STM32_CANBUS
+    default y
+
+choice
+    prompt "Communication interface"
+    config STM32_USB_PA11_PA12
+        bool "USB (on PA11/PA12)"
+        depends on HAVE_STM32_USBFS
+        select USBSERIAL
+    config STM32_SERIAL_USART1
+        bool "Serial (on USART1 PA10/PA9)"
+        select SERIAL
+    config STM32_SERIAL_USART2
+        bool "Serial (on USART2 PA3/PA2)" if LOW_LEVEL_OPTIONS
+        select SERIAL
+    config STM32_SERIAL_USART3
+        bool "Serial (on USART3 PB11/PB10)" if LOW_LEVEL_OPTIONS
+        select SERIAL
+    config STM32_USBCANBUS_PA11_PA12
+        bool "USB to CAN bus bridge (USB on PA11/PA12)"
+        depends on HAVE_STM32_USBCANBUS
+        select USBCANBUS
+endchoice
+
+config MCU
+    string
+    default "stm32f303xc" if MACH_STM32F303
+
+config CLOCK_FREQ
+    int
+    default 64000000 if MACH_STM32F303 && STM32_CLOCK_REF_INTERNAL
+    default 72000000 if MACH_STM32F303
+
+config FLASH_SIZE
+    hex
+    default 0x40000 if MACH_STM32F303
+
+config FLASH_BOOT_ADDRESS
+    hex
+    default 0x08000000
+
+config RAM_START
+    hex
+    default 0x20000000
+
+config RAM_SIZE
+    hex
+    default 0xA000
+
+config STACK_SIZE
+    int
+    default 512
+
+config STM32_DFU_ROM_ADDRESS
+    hex
+    default 0x1FFFD800 if MACH_STM32F303
+    default 0
+
+choice
+    prompt "Bootloader offset" if MACH_STM32F303
+    config STM32_FLASH_START_2000
+        bool "8KiB bootloader"
+    config STM32_FLASH_START_4000
+        bool "16KiB bootloader"
+    config STM32_FLASH_START_8000
+        bool "32KiB bootloader"
+    config STM32_FLASH_START_10000
+        bool "64KiB bootloader"
+    config STM32_FLASH_START_0000
+        bool "No bootloader"
+endchoice
+
+config FLASH_APPLICATION_ADDRESS
+    hex
+    default 0x08002000 if STM32_FLASH_START_2000
+    default 0x08004000 if STM32_FLASH_START_4000
+    default 0x08008000 if STM32_FLASH_START_8000
+    default 0x08010000 if STM32_FLASH_START_10000
+    default 0x08000000 if STM32_FLASH_START_0000
+
+choice
+    prompt "Clock Reference" if LOW_LEVEL_OPTIONS
+    default STM32_CLOCK_REF_8M
+    config STM32_CLOCK_REF_8M
+        bool "8 MHz crystal"
+    config STM32_CLOCK_REF_12M
+        bool "12 MHz crystal"
+    config STM32_CLOCK_REF_16M
+        bool "16 MHz crystal"
+    config STM32_CLOCK_REF_20M
+        bool "20 MHz crystal"
+    config STM32_CLOCK_REF_24M
+        bool "24 MHz crystal"
+    config STM32_CLOCK_REF_25M
+        bool "25 MHz crystal"
+    config STM32_CLOCK_REF_INTERNAL
+        bool "Internal clock"
+endchoice
+
+config STM32_CLOCK_HSE_BYPASS
+    bool "HSE bypass (external clock input)" if LOW_LEVEL_OPTIONS && !STM32_CLOCK_REF_INTERNAL
+    default n
+
+config CLOCK_REF_FREQ
+    int
+    default 25000000 if STM32_CLOCK_REF_25M
+    default 24000000 if STM32_CLOCK_REF_24M
+    default 20000000 if STM32_CLOCK_REF_20M
+    default 16000000 if STM32_CLOCK_REF_16M
+    default 12000000 if STM32_CLOCK_REF_12M
+    default 8000000
+
+choice
+    prompt "CAN bus pin"
+    depends on CANSERIAL || USBCANBUS
+    default STM32_CANBUS_PA11_PA12
+    config STM32_CANBUS_PA11_PA12
+        bool "PA11/PA12"
+    config STM32_CANBUS_PB8_PB9
+        bool "PB8/PB9"
+    config STM32_CANBUS_PD0_PD1
+        bool "PD0/PD1"
+endchoice
+
+config CANBUS_FILTER
+    bool "CAN bus hardware filter"
+    default y
+
+config CANBUS_FREQUENCY
+    int "CAN bus speed"
+    default 1000000
+
+config STM32_USB_DOUBLE_BUFFER_TX
+    bool
+    default y
+
+endif

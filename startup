@@ -1,0 +1,5 @@
+flash, ST-link not disconnected, LD10 flashes normal steady, ACM0 is up, restart klipper, Sending MCU 'mcu' printer configuration..., LD10 flashes 3x then Pause , connect ST-Link, board HW reset, run again, need to reconnect USER USB for ACM0 to come up, Sending MCU 'mcu' printer configuration..., download USB-FS.log
+
+
+
+
