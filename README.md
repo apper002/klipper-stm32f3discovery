@@ -19,7 +19,7 @@ depend on the generous support from our
 [sponsors](https://www.klipper3d.org/Sponsors.html).
 
 !!BE AWARE: connecting any stuff (whatever you have, yes also you...) directly 
-without any protection will KILL your board!!
+without any protection will KILL your board, You have been warned, use at your own risk!!
 
 Klipper port for stm32f3discovery with stm32f303vc with some help of AI.
 
