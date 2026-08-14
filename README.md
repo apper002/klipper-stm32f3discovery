@@ -24,9 +24,6 @@ depend on the generous support from our
 >
 > **You have been warned. Use at your own risk!!**
 
-!!BE AWARE: connecting any stuff (whatever you have, yes also you...) directly 
-without any protection will KILL your board, You have been warned, use at your own risk!!
-
 Klipper port for stm32f3discovery with stm32f303vc with some help of AI.
 
 8 LEDs now in use, as a boot progress bar plus dedicated runtime indicators:**
